@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troll Duo – one builds the traps, one runs for the door</title>
+<meta name="description" content="Troll Duo is a 2-player party platformer: one player builds the traps, the other runs for the door. Then you swap. Coming to Steam Early Access.">
+<meta property="og:title" content="Troll Duo">
+<meta property="og:description" content="One builds the traps. One runs for the door. Then you swap.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="icon" href="assets/troll_grin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#120e26; --panel:#1c1538; --line:#4b3a8a; --gold:#ffd84a; --green:#7dffb0; --blue:#45c4ff; --red:#ff8a8a; --text:#ece8ff; --dim:#a79fd0; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:Fredoka, "Trebuchet MS", system-ui, sans-serif; font-size:17px; line-height:1.5; }
+img { image-rendering:pixelated; }
+a { color:var(--blue); }
+nav { position:sticky; top:0; z-index:5; display:flex; gap:22px; justify-content:center; flex-wrap:wrap; padding:12px; background:rgba(18,14,38,.92); border-bottom:2px solid var(--line); backdrop-filter:blur(6px); }
+nav a { color:var(--text); text-decoration:none; font-weight:600; }
+nav a:hover { color:var(--gold); }
+header { position:relative; text-align:center; padding:56px 20px 64px; background:linear-gradient(rgba(18,14,38,.35), var(--bg)), url(assets/bg_2.png) center/cover; }
+header .logo { width:min(360px, 70vw); filter:drop-shadow(0 8px 24px rgba(0,0,0,.6)); }
+.tag { font-size:clamp(22px, 3.4vw, 34px); font-weight:700; margin:10px 0 4px; text-shadow:0 3px 0 #000; }
+.tag b { color:var(--gold); } .tag i { color:var(--green); font-style:normal; }
+.sub { color:var(--dim); margin:0 0 26px; }
+.btn { display:inline-block; padding:14px 26px; margin:6px; border-radius:12px; border:3px solid var(--gold); background:var(--panel); color:var(--gold); font-weight:700; font-size:19px; text-decoration:none; box-shadow:0 5px 0 #000; }
+.btn:hover { transform:translateY(-2px); }
+.btn.green { border-color:var(--green); color:var(--green); }
+.btn.soon { opacity:.75; cursor:default; }
+section { max-width:1100px; margin:0 auto; padding:56px 20px 10px; }
+h2 { font-size:34px; margin:0 0 6px; color:var(--gold); text-shadow:0 3px 0 #000; }
+h2 + .lead { color:var(--dim); margin:0 0 26px; }
+.video { border:4px solid var(--gold); border-radius:16px; overflow:hidden; background:#000; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+.video video { display:block; width:100%; }
+.novideo { padding:120px 20px; text-align:center; color:var(--dim); font-size:24px; }
+.feats { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:16px; }
+.feat { background:var(--panel); border:2px solid var(--line); border-radius:14px; padding:18px; text-align:center; }
+.feat img { width:72px; height:72px; }
+.feat h3 { margin:8px 0 4px; color:var(--green); }
+.feat p { margin:0; color:var(--dim); font-size:15px; }
+.steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; counter-reset:s; }
+.step { background:var(--panel); border-left:6px solid var(--blue); border-radius:10px; padding:16px 18px; }
+.step h4 { margin:0 0 4px; font-size:19px; } .step p { margin:0; color:var(--dim); font-size:15px; }
+.cat h3 { display:flex; align-items:center; gap:10px; margin:28px 0 12px; color:var(--blue); }
+.cat h3 img { width:32px; height:32px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; }
+.card { display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:12px 14px; }
+.card img { width:48px; height:48px; flex:none; }
+.card h4 { margin:0 0 2px; font-size:17px; }
+.card p { margin:0; color:var(--dim); font-size:14.5px; }
+.card img.coin, .coin { width:16px; flex:none; height:16px; vertical-align:-3px; }
+.cost { color:var(--gold); font-weight:600; font-size:14px; white-space:nowrap; }
+.tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; }
+.tip { background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:14px 16px; }
+.tip h4 { margin:0 0 4px; color:var(--green); } .tip p { margin:0; color:var(--dim); font-size:15px; }
+.tip b { color:var(--gold); font-weight:600; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.cols h3 { display:flex; align-items:center; gap:10px; font-size:24px; margin:0 0 12px; }
+.cols h3 img { width:44px; height:44px; }
+@media (max-width:820px) { .cols { grid-template-columns:1fr; } }
+details { background:var(--panel); border:2px solid var(--line); border-radius:12px; margin:0 0 10px; padding:0 18px; }
+summary { cursor:pointer; padding:14px 0; font-weight:600; font-size:18px; list-style:none; }
+summary::before { content:"➕ "; } details[open] summary::before { content:"➖ "; }
+details p { margin:0 0 16px; color:var(--dim); } details b { color:var(--text); }
+.cta { text-align:center; padding:60px 20px; }
+footer { text-align:center; padding:30px 20px 40px; color:var(--dim); font-size:14px; border-top:2px solid var(--line); margin-top:40px; }
+footer img { width:140px; image-rendering:auto; display:block; margin:0 auto 10px; }
+</style>
+</head>
+<body>
+<nav><a href="#trailer">🎬 Trailer</a><a href="#game">🎮 The game</a><a href="#traps">💀 Traps</a><a href="#boosters">🛒 Boosters</a><a href="#tips">💡 Tips</a><a href="#faq">❓ FAQ</a></nav>
+
+<header>
+  <img class="logo" src="assets/logo.png" alt="Troll Duo">
+  <p class="tag">One <b>builds the traps</b>. One <i>runs for the door</i>. Then you swap.</p>
+  <p class="sub">A 2-player party platformer · same PC or online · coming to Steam Early Access</p>
+  <a class="btn soon" title="The Steam page is on its way">⭐ Wishlist on Steam – soon</a>
+  <a class="btn green" href="#trailer">▶ Watch the trailer</a>
+</header>
+
+<section id="trailer">
+  <h2>🎬 Trailer</h2><p class="lead">Real gameplay: the troll hides the traps, the runner tries to survive them.</p>
+  <div class="video"><video src="assets/trailer.mp4" poster="assets/poster.jpg" controls muted autoplay loop playsinline></video></div>
+</section>
+
+<section id="game">
+  <h2>🎮 The game</h2><p class="lead">Friendship-testing traps, pixel art and a lot of shouting.</p>
+  <div class="feats"><div class="feat"><img src="assets/mode_wars.png" alt=""><h3>Troll vs Runner</h3><p>Build a deadly level for your friend, then run theirs. Every round you swap sides.</p></div><div class="feat"><img src="assets/mode_party.png" alt=""><h3>Play together</h3><p>Same PC or online with a Steam friend. RUN races every 3rd round.</p></div><div class="feat"><img src="assets/mode_story.png" alt=""><h3>Story mode</h3><p>Pip chases the trolls who took Pop: 5 lands, 2 levels each, and a boss.</p></div><div class="feat"><img src="assets/mode_solo.png" alt=""><h3>VS BOT</h3><p>No friend around? The bot runs or trolls for you, from Easy to Expert.</p></div><div class="feat"><img src="assets/mode_editor.png" alt=""><h3>Level Editor</h3><p>Make your own maps and play them with friends or against the bot.</p></div></div>
+  <h2 style="margin-top:44px">🔁 How a round works</h2><p class="lead">Every level is played twice, so both of you get to troll and to run.</p>
+  <div class="steps">
+    <div class="step"><h4>1. 🛠️ Build</h4><p>The troll spends gold on traps and hides them in the level. The runner can't see where.</p></div>
+    <div class="step"><h4>2. 🛒 Shop</h4><p>The runner buys boosters: a shield, a double jump, a radar and more.</p></div>
+    <div class="step"><h4>3. 🏃 Run</h4><p>The runner heads for the door. The troll fires each trap at just the right moment with keys 1–0.</p></div>
+    <div class="step"><h4>4. 🔄 Swap</h4><p>Reach the door and the runner scores; get caught and the troll scores. Then you swap sides.</p></div>
+  </div>
+</section>
+
+<section id="traps">
+  <h2>💀 Traps</h2><p class="lead">30 traps in 6 families. Prices are in gold for one level.</p>
+  <div class="cat"><h3><img src="assets/icon_cat_floor.png" alt=""> Floor</h3><div class="grid"><div class="card"><img src="assets/icon_drop.png" alt=""><div><h4>Fake Floor <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 5</span></h4><p>The floor falls away into a pit. It comes back after 3s.</p></div></div><div class="card"><img src="assets/icon_trapdoor.png" alt=""><div><h4>Trapdoor <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>A 4-tile fake floor. Too wide to jump over in time.</p></div></div><div class="card"><img src="assets/icon_launch.png" alt=""><div><h4>Launcher <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 5</span></h4><p>Shoots the runner high into the air. Put spikes above it.</p></div></div><div class="card"><img src="assets/icon_kicker.png" alt=""><div><h4>Kicker <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>Kicks the runner backwards. Best right before a pit.</p></div></div><div class="card"><img src="assets/icon_glue.png" alt=""><div><h4>Glue Floor <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 6</span></h4><p>Sticky for 3s: the runner crawls and cannot jump.</p></div></div><div class="card"><img src="assets/icon_ice.png" alt=""><div><h4>Ice Floor <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 6</span></h4><p>Slippery for 4s: the runner slides and cannot stop.</p></div></div><div class="card"><img src="assets/icon_lava.png" alt=""><div><h4>Lava Floor <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 12</span></h4><p>Turns to lava for 1.5s. Standing on it = death.</p></div></div></div></div><div class="cat"><h3><img src="assets/icon_cat_spikes.png" alt=""> Spikes</h3><div class="grid"><div class="card"><img src="assets/icon_spike.png" alt=""><div><h4>Pop-up Spikes <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 5</span></h4><p>Spikes shoot up out of the ground for 2 seconds.</p></div></div><div class="card"><img src="assets/icon_spikerow.png" alt=""><div><h4>Spike Row <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>Four tiles of pop-up spikes for 2 seconds.</p></div></div><div class="card"><img src="assets/icon_ceilspike.png" alt=""><div><h4>Ceiling Spikes <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>Spikes pop out of a ceiling for 2s. Place under a block.</p></div></div><div class="card"><img src="assets/icon_icicle.png" alt=""><div><h4>Icicle <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>A sharp icicle drops from a ceiling.</p></div></div><div class="card"><img src="assets/icon_mine.png" alt=""><div><h4>Land Mine <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 12</span></h4><p>Goes off BY ITSELF when stepped on. Run fast to survive!</p></div></div></div></div><div class="cat"><h3><img src="assets/icon_cat_falling.png" alt=""> Falling</h3><div class="grid"><div class="card"><img src="assets/icon_rock.png" alt=""><div><h4>Falling Rock <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>An invisible 2x2 rock falls. Vanishes 2s after landing.</p></div></div><div class="card"><img src="assets/icon_boulder.png" alt=""><div><h4>Boulder <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 15</span></h4><p>A huge 3x3 rock. Very hard to dodge.</p></div></div><div class="card"><img src="assets/icon_anvil.png" alt=""><div><h4>Anvil <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>Small, fast and almost no warning.</p></div></div></div></div><div class="cat"><h3><img src="assets/icon_cat_shooters.png" alt=""> Shooters</h3><div class="grid"><div class="card"><img src="assets/icon_arrow.png" alt=""><div><h4>Arrow Trap <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>Shoots a fast arrow toward the runner. Stops at walls.</p></div></div><div class="card"><img src="assets/icon_cannon.png" alt=""><div><h4>Cannon <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 12</span></h4><p>A big slow cannonball toward the runner.</p></div></div><div class="card"><img src="assets/icon_laser.png" alt=""><div><h4>Laser <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 15</span></h4><p>A beam along the whole row, toward the runner, until a wall. A red line shows it 1 s before. Once per round.</p></div></div><div class="card"><img src="assets/icon_bee.png" alt=""><div><h4>Angry Bee <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 18</span></h4><p>A bee chases the runner for 6s. It flies through walls.</p></div></div></div></div><div class="cat"><h3><img src="assets/icon_cat_blocks.png" alt=""> Blocks</h3><div class="grid"><div class="card"><img src="assets/icon_wall.png" alt=""><div><h4>Surprise Wall <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 5</span></h4><p>A 3-tall wall pops up for 2.5s. Squishes the runner inside it.</p></div></div><div class="card"><img src="assets/icon_bigwall.png" alt=""><div><h4>Great Wall <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>A 5-tall wall for 2.5s. No jumping over this one.</p></div></div><div class="card"><img src="assets/icon_block.png" alt=""><div><h4>Hidden Block <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 5</span></h4><p>A block appears for 2.5s. Bonk the runner mid-jump.</p></div></div></div></div><div class="cat"><h3><img src="assets/icon_cat_spells.png" alt=""> Spells</h3><div class="grid"><div class="card"><img src="assets/icon_reverse.png" alt=""><div><h4>Reverse <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>Left and right swap for 3s.</p></div></div><div class="card"><img src="assets/icon_wind.png" alt=""><div><h4>Wind <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>Strong wind pushes the runner backwards for 2.5s.</p></div></div><div class="card"><img src="assets/icon_blackout.png" alt=""><div><h4>Blackout <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 12</span></h4><p>Lights out for 3.5s. Only a small circle stays visible.</p></div></div><div class="card"><img src="assets/icon_turbo.png" alt=""><div><h4>Turbo <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>The runner runs 2x faster for 3s. Good luck steering.</p></div></div><div class="card"><img src="assets/icon_freeze.png" alt=""><div><h4>Freeze <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 12</span></h4><p>The runner is frozen in place for 1.2s.</p></div></div><div class="card"><img src="assets/icon_teleport.png" alt=""><div><h4>Back to Start <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 18</span></h4><p>Teleports the runner back to the start. The clock keeps running.</p></div></div><div class="card"><img src="assets/icon_fakedoor.png" alt=""><div><h4>Fake Door <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>The door jumps to this spot. Pick somewhere awful.</p></div></div><div class="card"><img src="assets/icon_decoy.png" alt=""><div><h4>Decoy <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 3</span></h4><p>Does nothing at all, but it shows up on the runner&#x27;s radar.</p></div></div></div></div>
+</section>
+
+<section id="boosters">
+  <h2>🛒 Boosters</h2><p class="lead">What the runner can buy before a level. Boosters come back on every life.</p>
+  <div class="grid"><div class="card"><img src="assets/icon_radar.png" alt=""><div><h4>Radar <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>Press S during the run: the 2 closest traps light up for 4s. One use per life.</p></div></div><div class="card"><img src="assets/icon_shield.png" alt=""><div><h4>Shield <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 30</span></h4><p>Survive one death. You pop back to the last safe spot.</p></div></div><div class="card"><img src="assets/icon_life.png" alt=""><div><h4>Extra Life <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 20</span></h4><p>+1 life in every round you run.</p></div></div><div class="card"><img src="assets/icon_djump.png" alt=""><div><h4>Double Jump <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>Jump once more in mid-air. Buy more to recharge faster: 4s, 3s, 2s.</p></div></div><div class="card"><img src="assets/icon_disarm.png" alt=""><div><h4>Disarm <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 15</span></h4><p>Press E (Num 9) during the run: the next trap that gets you does nothing (spikes, rocks, spells, launchers…). Once per life.</p></div></div><div class="card"><img src="assets/icon_smash.png" alt=""><div><h4>Smasher <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 12</span></h4><p>A bee, arrow, cannonball or icicle that reaches you is smashed instead. One smash per life for each one you buy.</p></div></div><div class="card"><img src="assets/icon_sense.png" alt=""><div><h4>Sixth Sense <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 10</span></h4><p>Trap warnings last 2x longer. More time to dodge.</p></div></div><div class="card"><img src="assets/icon_boots.png" alt=""><div><h4>Speed Boots <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 8</span></h4><p>Run 25% faster all round.</p></div></div><div class="card"><img src="assets/icon_time.png" alt=""><div><h4>Extra Time <span class="cost"><img class="coin" src="assets/ui_gold.png" alt="gold"> 5</span></h4><p>+15 seconds on every life.</p></div></div></div>
+</section>
+
+<section id="tips">
+  <h2>💡 Tips & tricks</h2><p class="lead">How to get the most out of your traps and boosters.</p>
+  <div class="cols">
+    <div><h3><img src="assets/troll_grin.png" alt=""> For the troll</h3><div class="tips"><div class="tip"><h4>🚀 Launcher + Ceiling Spikes</h4><p>Put a Launcher under a low ceiling with Ceiling Spikes: the runner flies straight up into them (<b>HEAD FIRST</b> combo).</p></div><div class="tip"><h4>🦵 Kicker before a pit</h4><p>A Kicker right before a gap knocks the runner back mid-jump. Classic <b>PUNTED</b>.</p></div><div class="tip"><h4>🔄 Reverse, then a gap</h4><p>Swap left and right just before a jump. Most runners walk straight into the pit (<b>WRONG WAY</b>).</p></div><div class="tip"><h4>💰 Combos pay</h4><p>Catch the runner with 2 or more traps in one go: it's a COMBO and every extra trap gives +15 gold.</p></div><div class="tip"><h4>🎭 Decoys fool the Radar</h4><p>A Decoy costs only 3 gold and does nothing... except show up on the runner's Radar. Waste their scan.</p></div><div class="tip"><h4>🤖 Let the robot fire</h4><p>Click the little robot on a trap before READY: it fires itself at the best moment. Great when you have more traps than fingers.</p></div><div class="tip"><h4>⚡ One laser shot</h4><p>The Laser warns with a red line and fires only once per round. Save it for a long corridor.</p></div><div class="tip"><h4>🟩 Don't trap the start</h4><p>The green dashed box at the start is safe. Nothing hurts the runner there, so don't waste gold on it.</p></div></div></div>
+    <div><h3><img src="assets/kid_front_happy.png" alt=""> For the runner</h3><div class="tips"><div class="tip"><h4>🛡️ Shield vs Extra Life</h4><p>Extra Life gives +1 life every round. The Shield saves you once and drops you back at the last safe spot, so you keep your progress.</p></div><div class="tip"><h4>🦘 Double Jump stacks</h4><p>Buy it 1, 2 or 3 times: it recharges in 4 s, 3 s, then 2 s. Perfect for big maps full of gaps.</p></div><div class="tip"><h4>✂️ Disarm or Smasher?</h4><p>Disarm (E) cancels the next trap that gets you: spikes, rocks, spells, launchers. The Smasher stops things that fly at you: bees, arrows, cannonballs, icicles.</p></div><div class="tip"><h4>📡 Radar, smartly</h4><p>Press S to light up the 2 closest traps for 4 s. Use it right before a scary part, and remember the troll may have placed Decoys.</p></div><div class="tip"><h4>👁️ Sixth Sense</h4><p>Every trap warning lasts twice as long. Lasers and falling rocks become much easier to dodge.</p></div><div class="tip"><h4>👟 Speed Boots</h4><p>25% faster everywhere, but careful on Ice Floor: you will slide even further.</p></div><div class="tip"><h4>⏳ Wait, then go</h4><p>Traps flash before they fire. Stand still in the safe box, watch where the troll hesitates, then run.</p></div><div class="tip"><h4>🎥 Learn from the kill cam</h4><p>After a death you see it again in slow motion. It shows exactly which trap got you.</p></div></div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>❓ FAQ</h2><p class="lead">The questions we get the most.</p>
+  <details><summary>What is Troll Duo?</summary><p>A 2-player party platformer. One player is the <b>Troll</b>: buy traps with gold, hide them in the level and fire them at the perfect moment. The other is the <b>Runner</b>: get to the door before time runs out. Then you swap.</p></details><details><summary>How many players?</summary><p>1 or 2. Play on one PC (shared keyboard or controllers), online with a friend, or alone against the bot.</p></details><details><summary>How does online play work?</summary><p>Click HOST, then invite a Steam friend or send them the room code. No router setup, no IP addresses. If your friend is the runner, their character moves on their own PC, so it feels instant.</p></details><details><summary>Can I play alone?</summary><p>Yes: <b>Story mode</b> (help Pip rescue little brother Pop across 5 lands with boss fights) and <b>VS BOT</b>, where the bot runs or trolls for you, from Easy to Expert.</p></details><details><summary>What are RUN rounds?</summary><p>In WITH A FRIEND every 3rd round is a race: you both run at the same time while a bot troll tries to stop you. First through the door wins.</p></details><details><summary>Can I make my own levels?</summary><p>Yes, with the built-in <b>Level Editor</b>. Your tested levels can be picked for WITH A FRIEND and VS BOT games.</p></details><details><summary>Does it support controllers?</summary><p>Yes. Runner: stick or D-pad, A to jump. Troll: D-pad and face buttons fire your traps.</p></details><details><summary>Which languages?</summary><p>English, Română, Deutsch, Español, Français, Português, Polski, Русский, 日本語 and 中文.</p></details><details><summary>What else is in there?</summary><p>Chaos mode (a random twist every level), a wardrobe with hats, trails and pets, taunts, winning-run replays with commentary, and 25 achievements.</p></details><details><summary>When does it come out?</summary><p>Troll Duo is coming to <b>Steam Early Access</b> for Windows. Wishlist it to get told the day it launches.</p></details>
+</section>
+
+<div class="cta">
+  <h2>Ready to betray your best friend?</h2>
+  <p class="sub">Troll Duo is coming to Steam Early Access for Windows.</p>
+  <a class="btn soon">⭐ Wishlist on Steam – soon</a>
+</div>
+
+<footer>
+  <img src="assets/marlex_logo.png" alt="Marlex Games">
+  © Marlex Games · Troll Duo · Emoji graphics: <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC-BY 4.0
+</footer>
+</body>
+</html>
